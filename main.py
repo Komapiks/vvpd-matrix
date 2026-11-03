@@ -116,8 +116,24 @@ def func_sum():
     print('  Среднее арифметическое: %.2f' % (total / (rows * cols)))
 
 
+def func_minmax():
+    """Функция б: максимум и минимум с индексами первого вхождения."""
+    big = small = matrix[0][0]
+    big_pos = small_pos = (0, 0)
+    for i in range(rows):
+        for j in range(cols):
+            value = matrix[i][j]
+            if value > big:
+                big, big_pos = value, (i, j)
+            if value < small:
+                small, small_pos = value, (i, j)
+    print('  Максимум: %d в позиции a[%d][%d]' % (big, *big_pos))
+    print('  Минимум: %d в позиции a[%d][%d]' % (small, *small_pos))
+
+
 FUNCTIONS = [
     ('а', 'сумма элементов и среднее арифметическое', func_sum),
+    ('б', 'максимум и минимум с индексами', func_minmax),
 ]
 
 
