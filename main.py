@@ -179,10 +179,33 @@ FUNCTIONS = [
 ]
 
 
+def functions_menu():
+    """Пункт 4. Выполнение функций: подменю а-д и возврат назад."""
+    while True:
+        print('\n=== 4. Выполнение функций ===')
+        for key, title, _ in FUNCTIONS:
+            print('  %s) %s' % (key, title))
+        print('  н) назад')
+        choice = read_line('Выбор: ').lower()
+        if choice in ('н', '0', ''):
+            return
+        for key, title, handler in FUNCTIONS:
+            if choice == key:
+                if not matrix:
+                    print('  Массив не создан.')
+                else:
+                    print('\n  --- %s) %s ---' % (key, title))
+                    handler()
+                break
+        else:
+            print('  Ошибка: неизвестный пункт меню.')
+
+
 ACTIONS = [
     ('1', 'ввод размера массива', input_size),
     ('2', 'создание массива', create_array),
     ('3', 'просмотр массива', view_array),
+    ('4', 'выполнение функций', functions_menu),
     ('5', 'выход', None),
 ]
 
