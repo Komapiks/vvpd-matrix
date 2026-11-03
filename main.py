@@ -8,7 +8,7 @@ import sys
 
 MIN_SIZE, MAX_SIZE = 1, 10
 MAX_VALUE = 100
-VERSION = '0.1'
+VERSION = '1.0'
 
 matrix = []
 rows = 0
