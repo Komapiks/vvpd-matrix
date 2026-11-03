@@ -156,12 +156,26 @@ def func_sort():
     print_matrix()
 
 
+def func_find():
+    """Функция е: поиск значения и вывод всех его позиций."""
+    target = read_int('  Значение для поиска: ', -999, 999)
+    found = [(i, j) for i in range(rows) for j in range(cols)
+             if matrix[i][j] == target]
+    if not found:
+        print('  Значение %d в массиве не встречается.' % target)
+        return
+    print('  Значение %d найдено, количество: %d.' % (target, len(found)))
+    for i, j in found:
+        print('    строка %d, столбец %d' % (i, j))
+
+
 FUNCTIONS = [
     ('а', 'сумма элементов и среднее арифметическое', func_sum),
     ('б', 'максимум и минимум с индексами', func_minmax),
     ('в', 'суммы по строкам и столбцам', func_rows),
     ('г', 'транспонирование массива', func_transpose),
     ('д', 'сортировка строк', func_sort),
+    ('е', 'поиск значения в массиве', func_find),
 ]
 
 
