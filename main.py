@@ -139,10 +139,20 @@ def func_rows():
         print('  Сумма столбца %d: %d' % (j, sum(matrix[i][j] for i in range(rows))))
 
 
+def func_transpose():
+    """Функция г: транспонирование массива."""
+    global matrix, rows, cols
+    matrix = [[matrix[i][j] for i in range(rows)] for j in range(cols)]
+    rows, cols = cols, rows
+    print('  Массив транспонирован, новый размер: %d x %d.' % (rows, cols))
+    print_matrix()
+
+
 FUNCTIONS = [
     ('а', 'сумма элементов и среднее арифметическое', func_sum),
     ('б', 'максимум и минимум с индексами', func_minmax),
     ('в', 'суммы по строкам и столбцам', func_rows),
+    ('г', 'транспонирование массива', func_transpose),
 ]
 
 
