@@ -91,9 +91,28 @@ def create_array():
         print('  Возврат в главное меню.')
 
 
+def print_matrix():
+    """Печать массива с номерами строк и столбцов."""
+    width = max(len(str(v)) for row in matrix for v in row)
+    print('      ' + ''.join('%*d' % (width + 2, j) for j in range(cols)))
+    for i, row in enumerate(matrix):
+        print('  [%d] ' % i + ''.join('%*d' % (width + 2, v) for v in row))
+
+
+def view_array():
+    """Пункт 3. Просмотр созданного массива."""
+    print('\n=== 3. Просмотр массива ===')
+    if not matrix:
+        print('  Массив не создан.')
+        return
+    print('  Размер: %d x %d' % (rows, cols))
+    print_matrix()
+
+
 ACTIONS = [
     ('1', 'ввод размера массива', input_size),
     ('2', 'создание массива', create_array),
+    ('3', 'просмотр массива', view_array),
     ('5', 'выход', None),
 ]
 
