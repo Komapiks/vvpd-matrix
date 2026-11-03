@@ -109,6 +109,18 @@ def view_array():
     print_matrix()
 
 
+def func_sum():
+    """Функция а: сумма элементов и среднее арифметическое."""
+    total = sum(sum(row) for row in matrix)
+    print('  Сумма элементов: %d' % total)
+    print('  Среднее арифметическое: %.2f' % (total / (rows * cols)))
+
+
+FUNCTIONS = [
+    ('а', 'сумма элементов и среднее арифметическое', func_sum),
+]
+
+
 ACTIONS = [
     ('1', 'ввод размера массива', input_size),
     ('2', 'создание массива', create_array),
