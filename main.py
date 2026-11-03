@@ -56,8 +56,44 @@ def input_size():
     print('  Размер массива: %d x %d.' % (rows, cols))
 
 
+def fill_manual():
+    """Ручной ввод: подсказка показывает индекс очередного элемента."""
+    print('  Введите элементы построчно.')
+    for i in range(rows):
+        for j in range(cols):
+            matrix[i][j] = read_int('    a[%d][%d] = ' % (i, j), -999, 999)
+
+
+def fill_random():
+    """Автоматическое заполнение целыми числами от 0 до 100 включительно."""
+    for i in range(rows):
+        for j in range(cols):
+            matrix[i][j] = random.randint(0, MAX_VALUE)
+
+
+def create_array():
+    """Пункт 2. Создание массива: вручную, автоматически или назад."""
+    print('\n=== 2. Создание массива ===')
+    if not matrix:
+        print('  Сначала задайте размер массива в пункте 1.')
+        return
+    print('  1 - вручную')
+    print('  2 - автоматически')
+    print('  0 - назад')
+    choice = read_int('Выбор: ', 0, 2)
+    if choice == 1:
+        fill_manual()
+        print('  Массив заполнен вручную.')
+    elif choice == 2:
+        fill_random()
+        print('  Массив заполнен случайными числами от 0 до 100.')
+    else:
+        print('  Возврат в главное меню.')
+
+
 ACTIONS = [
     ('1', 'ввод размера массива', input_size),
+    ('2', 'создание массива', create_array),
     ('5', 'выход', None),
 ]
 
