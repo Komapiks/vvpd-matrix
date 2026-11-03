@@ -131,9 +131,18 @@ def func_minmax():
     print('  Минимум: %d в позиции a[%d][%d]' % (small, *small_pos))
 
 
+def func_rows():
+    """Функция в: суммы элементов по строкам и столбцам."""
+    for i in range(rows):
+        print('  Сумма строки %d: %d' % (i, sum(matrix[i])))
+    for j in range(cols):
+        print('  Сумма столбца %d: %d' % (j, sum(matrix[i][j] for i in range(rows))))
+
+
 FUNCTIONS = [
     ('а', 'сумма элементов и среднее арифметическое', func_sum),
     ('б', 'максимум и минимум с индексами', func_minmax),
+    ('в', 'суммы по строкам и столбцам', func_rows),
 ]
 
 
