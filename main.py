@@ -20,7 +20,44 @@ def read_line(prompt):
     return _ask(prompt)
 
 
+def _ask(prompt):
+    """Печатает приглашение и возвращает введённую строку.
+
+    При запуске с перенаправлённым вводом ответ дублируется на экран,
+    чтобы стенограмма совпадала с работой в консоли.
+    """
+    print(prompt, end='')
+    value = input().strip()
+    if not sys.stdin.isatty():
+        print(value)
+    return value
+
+
+def read_int(prompt, low, high):
+    """Читает целое число в диапазоне, повторяя ввод при ошибке."""
+    while True:
+        try:
+            value = int(_ask(prompt))
+        except ValueError:
+            print('  Ошибка: требуется целое число.')
+            continue
+        if low <= value <= high:
+            return value
+        print('  Ошибка: допустимы значения от %d до %d.' % (low, high))
+
+
+def input_size():
+    """Пункт 1. Ввод размера массива."""
+    global rows, cols, matrix
+    print('\n=== 1. Ввод размера массива ===')
+    rows = read_int('Количество строк (1-10): ', MIN_SIZE, MAX_SIZE)
+    cols = read_int('Количество столбцов (1-10): ', MIN_SIZE, MAX_SIZE)
+    matrix = [[0] * cols for _ in range(rows)]
+    print('  Размер массива: %d x %d.' % (rows, cols))
+
+
 ACTIONS = [
+    ('1', 'ввод размера массива', input_size),
     ('5', 'выход', None),
 ]
 
